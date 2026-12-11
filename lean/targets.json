@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032845-DEA2-LiftingCopositiveMatricesToBosonicExtensionWitnesses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every local dimension $n\\ge 1$, every level $r\\ge 2$, and every $M\\in K_n^{(r-1)}$, does there exist a real symmetric entrywise nonnegative matrix $N$ with $\\operatorname{diag}(N)=\\operatorname{diag}(M)$ such that\n$$\nX_{N,M-\\mathring N}^{\\mathrm{LDUI}},\n\\quad X_{N,M-\\mathring N}^{\\mathrm{CLDUI}}\n\\ \\in\\ \\bigl(\\mathrm{PPTBExt}_n^{(r)}\\bigr)^\\circ?\n$$\nMoreover, under the same quantifiers, can $N$ be chosen with $\\mathring N=\\max(M)\\mathring J$, where $\\max(M)$ is the largest entry of $M$? The Lean target records the simultaneous affirmative claims for the existence question and the specified choice.",
+          "title": "Gulati–Nechita–Park’s lifting question for PPT bosonic extension witnesses",
+          "value": "The problem asks whether each Parrilo certificate gives an explicit witness at the corresponding level of the PPT bosonic extension hierarchy, and whether one prescribed constant suffices for every off-diagonal entry of the lifting matrix."
+        },
+        "zh": {
+          "statement": "对每个局部维数 $n\\ge 1$、每个层数 $r\\ge 2$ 和每个 $M\\in K_n^{(r-1)}$，是否存在实对称、逐项非负的矩阵 $N$，满足 $\\operatorname{diag}(N)=\\operatorname{diag}(M)$，使得\n$$\nX_{N,M-\\mathring N}^{\\mathrm{LDUI}},\n\\quad X_{N,M-\\mathring N}^{\\mathrm{CLDUI}}\n\\ \\in\\ \\bigl(\\mathrm{PPTBExt}_n^{(r)}\\bigr)^\\circ?\n$$\n进一步，在同一量词范围内，是否可以选取满足 $\\mathring N=\\max(M)\\mathring J$ 的 $N$？这里 $\\max(M)$ 是 $M$ 所有元素的最大值。Lean 目标同时表述存在性问题和指定选法问题的肯定命题。",
+          "title": "Gulati、Nechita 与 Park 关于 PPT 玻色扩张见证提升的问题",
+          "value": "本题询问 Parrilo 平方和证书能否提升为相应层数的 PPT 玻色扩张见证，并进一步询问提升矩阵的所有非对角元能否取同一个由原矩阵指定的数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aabhas Gulati",
+          "Ion Nechita",
+          "Sang-Jun Park"
+        ],
+        "locator": "Section Eight, subsection on the DPS hierarchy, Question 8.7 on page 42 of the fourth arXiv version, including the follow-up sentence in the numbered question.",
+        "path": "README.md",
+        "prior_credit": "Gulati, Nechita, and Park posed these two questions. The polynomial hierarchy is due to Pablo A. Parrilo, and the star extension hierarchy builds on Andrew C. Doherty, Pablo A. Parrilo, and Federico M. Spedalieri. The source treats level one in Theorem 5.6.",
+        "revision": "fe240b936064f7a5597f4a0f613864049e1e0ccc",
+        "sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7"
+      },
+      "state": "preparing",
+      "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
+    }
+  }
 }
