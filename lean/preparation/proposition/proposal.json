@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and $r\\ge 2$ be integers, and write $[n]=\\{0,\\ldots,n-1\\}$. The Parrilo cone $K_n^{(r-1)}$ consists of real symmetric matrices $M$ for which the real polynomial\n$$\n\\left(\\sum_{i\\in[n]} x_i^2\\right)^{r-1}\n\\sum_{i,j\\in[n]} M_{ij}x_i^2x_j^2\n$$\nis a finite sum of polynomial squares.",
+      "id": "domain-and-parrilo-level",
+      "lean_fragment": "    ∀ n r : ℕ, 1 ≤ n → 2 ≤ r →\n      let LocalIndex := Fin n\n      let Site := Fin (r + 1)\n      let TensorIndex := Site → LocalIndex\n      let PairIndex := LocalIndex × LocalIndex\n      let RealMatrix := Matrix LocalIndex LocalIndex ℝ\n      let PairOperator := Matrix PairIndex PairIndex ℂ\n      let Extension := Matrix TensorIndex TensorIndex ℂ\n      let root : Site := ⟨0, Nat.zero_lt_succ r⟩\n      let inParriloLevel : RealMatrix → Prop := fun M =>\n        (∀ i j, M i j = M j i) ∧\n        let x : LocalIndex → MvPolynomial LocalIndex ℝ := MvPolynomial.X\n        let polynomial :=\n          (∑ i : LocalIndex, x i ^ 2) ^ (r - 1) *\n            (∑ i : LocalIndex, ∑ j : LocalIndex,\n              MvPolynomial.C (M i j) * x i ^ 2 * x j ^ 2)\n        ∃ count : ℕ, ∃ q : Fin count → MvPolynomial LocalIndex ℝ,\n          polynomial = ∑ t : Fin count, q t ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathring A=A-\\operatorname{diag}(A)$ and let $J$ be the all-ones matrix. The diagonal convention for a matrix pair $(N,B)$ is $\\operatorname{diag}(N)=\\operatorname{diag}(B)$. Here $B=M-\\mathring N$, so this is $\\operatorname{diag}(N)=\\operatorname{diag}(M)$. The two operators from the pair are\n$$\nX_{N,B}^{\\mathrm{LDUI}}\n  =\\sum_{i,j}N_{ij}|ij\\rangle\\langle ij|\n    +\\sum_{i\\ne j}B_{ij}|ij\\rangle\\langle ji|,\n\\qquad\nX_{N,B}^{\\mathrm{CLDUI}}\n  =\\sum_{i,j}N_{ij}|ij\\rangle\\langle ij|\n    +\\sum_{i\\ne j}B_{ij}|ii\\rangle\\langle jj|.\n$$",
+      "id": "matrix-pair-and-lifts",
+      "lean_fragment": "      let liftLDUI : RealMatrix → RealMatrix → PairOperator := fun M N x y =>\n        if x = y then (N x.1 x.2 : ℂ)\n        else if x.1 = y.2 ∧ x.2 = y.1 then ((M x.1 x.2 - N x.1 x.2 : ℝ) : ℂ)\n        else 0\n      let transposeSecond : PairOperator → PairOperator :=\n        fun W x y => W (x.1, y.2) (y.1, x.2)\n      let isLift : RealMatrix → RealMatrix → Prop := fun M N =>\n        (∀ i j, N i j = N j i) ∧\n        (∀ i j, 0 ≤ N i j) ∧\n        (∀ i, N i i = M i i) ∧\n        inWitnessCone (liftLDUI M N) ∧\n        inWitnessCone (transposeSecond (liftLDUI M N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bipartite positive semidefinite operator $\\rho$ belongs to $\\mathrm{PPTBExt}_n^{(r)}$ if there is a positive semidefinite operator $E$ supported on $\\mathbb C^n\\otimes\\operatorname{Sym}^{r}(\\mathbb C^n)$ within the full tensor product on sites $0,\\ldots,r$. For each $a=1,\\ldots,r$, the marginal obtained by tracing out all but sites $0,a$, in that order, must be $\\rho$.",
+      "id": "star-support-and-partial-trace",
+      "lean_fragment": "      let fill : (a : Site) → PairIndex →\n          ({s : Site // s ≠ root ∧ s ≠ a} → LocalIndex) → TensorIndex :=\n        fun a x z s =>\n          if atRoot : s = root then x.1\n          else if atLeaf : s = a then x.2\n          else z ⟨s, atRoot, atLeaf⟩\n      let edgeMarginal : Site → Extension → PairOperator :=\n        fun a E x y =>\n          ∑ z : ({s : Site // s ≠ root ∧ s ≠ a} → LocalIndex),\n            E (fill a x z) (fill a y z)\n      let boseOnLeaves : Extension → Prop := fun E =>\n        ∀ (σ : Equiv.Perm Site), σ root = root →\n          ∀ x y : TensorIndex, E (fun s => x (σ s)) y = E x y\n      let fullyPPT : Extension → Prop := fun E =>\n        ∀ S : Finset Site, S.Nonempty → S ≠ Finset.univ →\n          Matrix.PosSemidef (fun x y : TensorIndex =>\n            E (fun s => if s ∈ S then y s else x s)\n              (fun s => if s ∈ S then x s else y s))\n      let inWitnessCone : PairOperator → Prop := fun W =>\n        ∀ (ρ : PairOperator) (E : Extension),\n          Matrix.PosSemidef ρ → Matrix.PosSemidef E → boseOnLeaves E → fullyPPT E →\n          (∀ a : Site, a ≠ root → edgeMarginal a E = ρ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial transpose of $E$ on every nonempty proper subset of the sites, in the computational basis, must be positive semidefinite. This is a cone with no trace normalization. Its dual consists of Hermitian $W$ such that $\\operatorname{Tr}(W\\rho)\\ge 0$ for every $\\rho$ in the cone.",
+      "id": "all-partial-transposes-and-dual",
+      "lean_fragment": "      let fullyPPT : Extension → Prop := fun E =>\n        ∀ S : Finset Site, S.Nonempty → S ≠ Finset.univ →\n          Matrix.PosSemidef (fun x y : TensorIndex =>\n            E (fun s => if s ∈ S then y s else x s)\n              (fun s => if s ∈ S then x s else y s))\n      let inWitnessCone : PairOperator → Prop := fun W =>\n        ∀ (ρ : PairOperator) (E : Extension),\n          Matrix.PosSemidef ρ → Matrix.PosSemidef E → boseOnLeaves E → fullyPPT E →\n          (∀ a : Site, a ≠ root → edgeMarginal a E = ρ) →\n          0 ≤ Complex.re (∑ x : PairIndex, ∑ y : PairIndex, W x y * ρ y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Transposing the second factor interchanges the two displayed operators. Transposing all leaves of an extension shows that the star cone is invariant under transposing the second factor of its marginals. The projector onto the symmetric leaf subspace is real, so the support is preserved. Positivity after every partial transpose is preserved because the cuts are composed by symmetric difference, with the empty and full transposes positive as well. Tracing out the other leaves then gives the required marginal. Hence the dual cone is invariant too.",
+      "id": "ldui-cldui-equivalence",
+      "lean_fragment": "      let transposeSecond : PairOperator → PairOperator :=\n        fun W x y => W (x.1, y.2) (y.1, x.2)\n      let isLift : RealMatrix → RealMatrix → Prop := fun M N =>\n        (∀ i j, N i j = N j i) ∧\n        (∀ i j, 0 ≤ N i j) ∧\n        (∀ i, N i i = M i i) ∧\n        inWitnessCone (liftLDUI M N) ∧\n        inWitnessCone (transposeSecond (liftLDUI M N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every local dimension $n\\ge 1$, every level $r\\ge 2$, and every $M\\in K_n^{(r-1)}$, does there exist a real symmetric entrywise nonnegative matrix $N$ with $\\operatorname{diag}(N)=\\operatorname{diag}(M)$ such that\n$$\nX_{N,M-\\mathring N}^{\\mathrm{LDUI}},\n\\quad X_{N,M-\\mathring N}^{\\mathrm{CLDUI}}\n\\ \\in\\ \\bigl(\\mathrm{PPTBExt}_n^{(r)}\\bigr)^\\circ?\n$$",
+      "id": "existence-of-lifting-witness",
+      "lean_fragment": "      let isLift : RealMatrix → RealMatrix → Prop := fun M N =>\n        (∀ i j, N i j = N j i) ∧\n        (∀ i j, 0 ≤ N i j) ∧\n        (∀ i, N i i = M i i) ∧\n        inWitnessCone (liftLDUI M N) ∧\n        inWitnessCone (transposeSecond (liftLDUI M N))\n      ∀ M : RealMatrix, inParriloLevel M →\n        (∃ N : RealMatrix, isLift M N) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, under the same quantifiers, can $N$ be chosen with $\\mathring N=\\max(M)\\mathring J$, where $\\max(M)$ is the largest entry of $M$? The Lean target records the simultaneous affirmative claims for the existence question and the specified choice.",
+      "id": "maximum-entry-choice",
+      "lean_fragment": "      ∀ M : RealMatrix, inParriloLevel M →\n        (∃ N : RealMatrix, isLift M N) ∧\n        (∃ maximum : ℝ,\n          (∀ i j, M i j ≤ maximum) ∧\n          (∃ i j, M i j = maximum) ∧\n          ∃ N : RealMatrix, isLift M N ∧ (∀ i j, i ≠ j → N i j = maximum))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe240b936064f7a5597f4a0f613864049e1e0ccc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement retains both the unrestricted lifting question and the prescribed choice. It represents star extensions by positive operators with symmetric leaf support, root and leaf partial traces, and positivity under partial transposition across every bipartition.",
+      "credit": "Aabhas Gulati, Ion Nechita, and Sang-Jun Park posed Question 8.7 and its follow-up in the fourth arXiv version of their paper. The sum of squares hierarchy is due to Pablo A. Parrilo, and the star hierarchy builds on Andrew C. Doherty, Pablo A. Parrilo, and Federico M. Spedalieri. The source establishes the first level in Theorem 5.6.",
+      "motivation": "The question asks whether every Parrilo sum of squares certificate supplies an explicit witness for the corresponding star level of the PPT bosonic extension hierarchy. It also asks whether the largest entry of the input matrix suffices for every off-diagonal entry of the lifting matrix.",
+      "statement": "For every local dimension $n\\ge 1$, every level $r\\ge 2$, and every $M\\in K_n^{(r-1)}$, does there exist a real symmetric entrywise nonnegative matrix $N$ with $\\operatorname{diag}(N)=\\operatorname{diag}(M)$ such that\n$$\nX_{N,M-\\mathring N}^{\\mathrm{LDUI}},\n\\quad X_{N,M-\\mathring N}^{\\mathrm{CLDUI}}\n\\ \\in\\ \\bigl(\\mathrm{PPTBExt}_n^{(r)}\\bigr)^\\circ?\n$$\nMoreover, under the same quantifiers, can $N$ be chosen with $\\mathring N=\\max(M)\\mathring J$, where $\\max(M)$ is the largest entry of $M$? The Lean target records the simultaneous affirmative claims for the existence question and the specified choice.",
+      "title": "Gulati–Nechita–Park’s lifting question for PPT bosonic extension witnesses"
+    },
+    "zh": {
+      "contribution": "形式化保留一般存在性和指定选法两项肯定命题。星形扩张用叶子对称支撑的半正定算子表示，要求各根叶边缘由实际偏迹给出，并对每种二分满足部分转置半正定。",
+      "credit": "Aabhas Gulati、Ion Nechita 与 Sang-Jun Park 在论文的 arXiv 第四版提出第 8.7 问及其追问。平方和层级源于 Pablo A. Parrilo，星形扩张层级基于 Andrew C. Doherty、Pablo A. Parrilo 和 Federico M. Spedalieri 的工作。原文定理 5.6 给出第一层的结论。",
+      "motivation": "本题询问 Parrilo 平方和证书能否提升为相应层数的星形 PPT 玻色扩张见证，并进一步询问能否将原矩阵的最大元素用作提升矩阵的每个非对角元。",
+      "statement": "对每个局部维数 $n\\ge 1$、每个层数 $r\\ge 2$ 和每个 $M\\in K_n^{(r-1)}$，是否存在实对称、逐项非负的矩阵 $N$，满足 $\\operatorname{diag}(N)=\\operatorname{diag}(M)$，使得\n$$\nX_{N,M-\\mathring N}^{\\mathrm{LDUI}},\n\\quad X_{N,M-\\mathring N}^{\\mathrm{CLDUI}}\n\\ \\in\\ \\bigl(\\mathrm{PPTBExt}_n^{(r)}\\bigr)^\\circ?\n$$\n进一步，在同一量词范围内，是否可以选取满足 $\\mathring N=\\max(M)\\mathring J$ 的 $N$？这里 $\\max(M)$ 是 $M$ 所有元素的最大值。Lean 目标同时表述存在性问题和指定选法问题的肯定命题。",
+      "title": "Gulati、Nechita 与 Park 关于 PPT 玻色扩张见证提升的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032845-DEA2-LiftingCopositiveMatricesToBosonicExtensionWitnesses",
+  "review_scope": {
+    "boundary_cases": "The minimum positive dimension and the first open level are retained. The maximum remains attained in dimension one, and all nontrivial cuts, zero operators, and singular extensions are allowed.",
+    "correspondence": {
+      "conclusion": "Both lift types from one matrix pair are tested against all fully PPT bosonic star marginals. The second conjunct additionally requires the same witness condition with every off-diagonal entry set to the largest input entry.",
+      "correspondence": "The finite site functions represent computational-basis tensors, complement assignments realize partial traces, and permutation invariance of columns together with Hermiticity encodes leaf support. Partial transposition and trace pairing are written entrywise.",
+      "definitions": "Sections 2.1, 2.2, and 2.4 define real symmetric matrices, off-diagonal parts, duality, and the two operators. Pages 38 and 39 define the Parrilo level and the fully PPT bosonic star extension.",
+      "hypotheses": "The dimensions are positive natural numbers, the level is at least two, and the input real symmetric matrix has the relevant finite real polynomial sum of squares certificate. The lifting matrix is real symmetric, entrywise nonnegative, and shares the input diagonal.",
+      "reviewer": "site-review-mY2HYND-VY8AJfAp3JxrzN-Oih950rFRHNEHVsbYM5A",
+      "scope": "The original is an open question in the fourth version, with the stronger choice in the same number. Definition 8.1 resolves the printed abbreviation in its Section 8.1 context. The complete-graph lifting and the separate Dicke comparison concern other scopes.",
+      "source_statement": "Gulati, Nechita, and Park pose Question 8.7 in Section 8.1, page 42 of arXiv version four. They ask for a lift from each permitted Parrilo level and ask whether the specified maximum-entry prescription works."
+    },
+    "dependencies": "The target uses Mathlib and standard finite matrices and multivariate polynomials. The source definitions and contextual cone notation determine the proposition. The published comparison results concern related implications and extension cones.",
+    "domains": "The input matrix and polynomial coefficients are real and the extension and witness matrices are complex. Local indices use a finite type of the given positive dimension. The root and all leaves form the site type.",
+    "nonvacuity": "Zero and identity matrices belong to the relevant Parrilo cone in each permitted dimension. Tensor products of basis projectors supply nonzero fully PPT star marginals.",
+    "preparer": "site-publication-fe240b936064f7a5597f4a0f613864049e1e0ccc",
+    "reviewer": "site-review-mY2HYND-VY8AJfAp3JxrzN-Oih950rFRHNEHVsbYM5A",
+    "source_sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7",
+    "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aabhas Gulati",
+      "Ion Nechita",
+      "Sang-Jun Park"
+    ],
+    "locator": "Section Eight, subsection on the DPS hierarchy, Question 8.7 on page 42 of the fourth arXiv version, including the follow-up sentence in the numbered question.",
+    "path": "README.md",
+    "prior_credit": "Gulati, Nechita, and Park posed these two questions. The polynomial hierarchy is due to Pablo A. Parrilo, and the star extension hierarchy builds on Andrew C. Doherty, Pablo A. Parrilo, and Federico M. Spedalieri. The source treats level one in Theorem 5.6.",
+    "revision": "fe240b936064f7a5597f4a0f613864049e1e0ccc",
+    "sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7"
+  },
+  "source_digest": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7",
+  "sources": {
+    "README.md": {
+      "sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n r : ℕ, 1 ≤ n → 2 ≤ r →\n      let LocalIndex := Fin n\n      let Site := Fin (r + 1)\n      let TensorIndex := Site → LocalIndex\n      let PairIndex := LocalIndex × LocalIndex\n      let RealMatrix := Matrix LocalIndex LocalIndex ℝ\n      let PairOperator := Matrix PairIndex PairIndex ℂ\n      let Extension := Matrix TensorIndex TensorIndex ℂ\n      let root : Site := ⟨0, Nat.zero_lt_succ r⟩\n      let inParriloLevel : RealMatrix → Prop := fun M =>\n        (∀ i j, M i j = M j i) ∧\n        let x : LocalIndex → MvPolynomial LocalIndex ℝ := MvPolynomial.X\n        let polynomial :=\n          (∑ i : LocalIndex, x i ^ 2) ^ (r - 1) *\n            (∑ i : LocalIndex, ∑ j : LocalIndex,\n              MvPolynomial.C (M i j) * x i ^ 2 * x j ^ 2)\n        ∃ count : ℕ, ∃ q : Fin count → MvPolynomial LocalIndex ℝ,\n          polynomial = ∑ t : Fin count, q t ^ 2\n      let fill : (a : Site) → PairIndex →\n          ({s : Site // s ≠ root ∧ s ≠ a} → LocalIndex) → TensorIndex :=\n        fun a x z s =>\n          if atRoot : s = root then x.1\n          else if atLeaf : s = a then x.2\n          else z ⟨s, atRoot, atLeaf⟩\n      let edgeMarginal : Site → Extension → PairOperator :=\n        fun a E x y =>\n          ∑ z : ({s : Site // s ≠ root ∧ s ≠ a} → LocalIndex),\n            E (fill a x z) (fill a y z)\n      let boseOnLeaves : Extension → Prop := fun E =>\n        ∀ (σ : Equiv.Perm Site), σ root = root →\n          ∀ x y : TensorIndex, E (fun s => x (σ s)) y = E x y\n      let fullyPPT : Extension → Prop := fun E =>\n        ∀ S : Finset Site, S.Nonempty → S ≠ Finset.univ →\n          Matrix.PosSemidef (fun x y : TensorIndex =>\n            E (fun s => if s ∈ S then y s else x s)\n              (fun s => if s ∈ S then x s else y s))\n      let inWitnessCone : PairOperator → Prop := fun W =>\n        ∀ (ρ : PairOperator) (E : Extension),\n          Matrix.PosSemidef ρ → Matrix.PosSemidef E → boseOnLeaves E → fullyPPT E →\n          (∀ a : Site, a ≠ root → edgeMarginal a E = ρ) →\n          0 ≤ Complex.re (∑ x : PairIndex, ∑ y : PairIndex, W x y * ρ y x)\n      let liftLDUI : RealMatrix → RealMatrix → PairOperator := fun M N x y =>\n        if x = y then (N x.1 x.2 : ℂ)\n        else if x.1 = y.2 ∧ x.2 = y.1 then ((M x.1 x.2 - N x.1 x.2 : ℝ) : ℂ)\n        else 0\n      let transposeSecond : PairOperator → PairOperator :=\n        fun W x y => W (x.1, y.2) (y.1, x.2)\n      let isLift : RealMatrix → RealMatrix → Prop := fun M N =>\n        (∀ i j, N i j = N j i) ∧\n        (∀ i j, 0 ≤ N i j) ∧\n        (∀ i, N i i = M i i) ∧\n        inWitnessCone (liftLDUI M N) ∧\n        inWitnessCone (transposeSecond (liftLDUI M N))\n      ∀ M : RealMatrix, inParriloLevel M →\n        (∃ N : RealMatrix, isLift M N) ∧\n        (∃ maximum : ℝ,\n          (∀ i j, M i j ≤ maximum) ∧\n          (∃ i j, M i j = maximum) ∧\n          ∃ N : RealMatrix, isLift M N ∧ (∀ i j, i ≠ j → N i j = maximum))\n",
+    "state": "preparing",
+    "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
+  },
+  "target_id": "proposition"
+}

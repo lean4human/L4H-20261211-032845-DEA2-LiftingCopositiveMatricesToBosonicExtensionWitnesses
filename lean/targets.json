@@ -24,6 +24,30 @@
           "value": "本题询问 Parrilo 平方和证书能否提升为相应层数的 PPT 玻色扩张见证，并进一步询问提升矩阵的所有非对角元能否取同一个由原矩阵指定的数。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum positive dimension and the first open level are retained. The maximum remains attained in dimension one, and all nontrivial cuts, zero operators, and singular extensions are allowed.",
+        "correspondence": {
+          "conclusion": "Both lift types from one matrix pair are tested against all fully PPT bosonic star marginals. The second conjunct additionally requires the same witness condition with every off-diagonal entry set to the largest input entry.",
+          "correspondence": "The finite site functions represent computational-basis tensors, complement assignments realize partial traces, and permutation invariance of columns together with Hermiticity encodes leaf support. Partial transposition and trace pairing are written entrywise.",
+          "definitions": "Sections 2.1, 2.2, and 2.4 define real symmetric matrices, off-diagonal parts, duality, and the two operators. Pages 38 and 39 define the Parrilo level and the fully PPT bosonic star extension.",
+          "hypotheses": "The dimensions are positive natural numbers, the level is at least two, and the input real symmetric matrix has the relevant finite real polynomial sum of squares certificate. The lifting matrix is real symmetric, entrywise nonnegative, and shares the input diagonal.",
+          "reviewer": "site-review-mY2HYND-VY8AJfAp3JxrzN-Oih950rFRHNEHVsbYM5A",
+          "scope": "The original is an open question in the fourth version, with the stronger choice in the same number. Definition 8.1 resolves the printed abbreviation in its Section 8.1 context. The complete-graph lifting and the separate Dicke comparison concern other scopes.",
+          "source_statement": "Gulati, Nechita, and Park pose Question 8.7 in Section 8.1, page 42 of arXiv version four. They ask for a lift from each permitted Parrilo level and ask whether the specified maximum-entry prescription works."
+        },
+        "dependencies": "The target uses Mathlib and standard finite matrices and multivariate polynomials. The source definitions and contextual cone notation determine the proposition. The published comparison results concern related implications and extension cones.",
+        "domains": "The input matrix and polynomial coefficients are real and the extension and witness matrices are complex. Local indices use a finite type of the given positive dimension. The root and all leaves form the site type.",
+        "evidence": {
+          "audit_sha256": "0d94cc947e2b582d73840000bf23f22d2c6291c35bb68c2d1922a4ed83ec6098",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76fa3de6421b08749e5d5e17dabfb4318af08dadabb58a8e0fab9063ebb68ba0"
+        },
+        "nonvacuity": "Zero and identity matrices belong to the relevant Parrilo cone in each permitted dimension. Tensor products of basis projectors supply nonzero fully PPT star marginals.",
+        "preparer": "site-publication-fe240b936064f7a5597f4a0f613864049e1e0ccc",
+        "reviewer": "site-review-mY2HYND-VY8AJfAp3JxrzN-Oih950rFRHNEHVsbYM5A",
+        "source_sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7",
+        "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
+      },
       "source": {
         "authors": [
           "Aabhas Gulati",
@@ -36,7 +60,7 @@
         "revision": "fe240b936064f7a5597f4a0f613864049e1e0ccc",
         "sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
     }
   }

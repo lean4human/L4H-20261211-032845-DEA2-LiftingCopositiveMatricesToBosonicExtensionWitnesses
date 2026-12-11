@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension may be one and the level may be two. Thus the finite index set is nonempty, and the natural-number subtraction in the norm exponent has its intended value.",
+      "clause": "domain-and-parrilo-level",
+      "conclusion": "The polynomial identity defines the input condition for both lifting obligations. It imposes the same local indices and power of the norm as the formula on page 38.",
+      "definitions": "The real multivariate polynomial multiplies the squared Euclidean norm raised to level minus one by the quadratic form evaluated on the vector of squared coordinates. An arbitrary finite family of real polynomials supplies the squares.",
+      "dependencies": "Section 2.1 specifies the underlying zero-based indices. Section 8 on page 38 gives the real symmetric Parrilo cone, and Question 8.7 selects level minus one.",
+      "hypotheses": "The matrix is real symmetric and satisfies the precise sum of squares identity. These requirements instantiate the level of the inner Parrilo hierarchy used on page 42.",
+      "nonvacuity": "The zero matrix admits an empty sum of squares. The identity matrix gives a sum of squares by multiplying the sum of fourth powers by the specified power of the squared norm.",
+      "quantifiers": "The outer binders range over all natural dimensions and levels. The restrictions retain every positive dimension and every level at least two.",
+      "scope_and_credit": "The audit uses the entire real symmetric Parrilo cone from the original authors and credits the underlying sum of squares hierarchy to Pablo A. Parrilo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two local indices coincide, the swapped pair is the original pair. The diagonal branch takes precedence, exactly as in the source sums restricted to distinct indices.",
+      "clause": "matrix-pair-and-lifts",
+      "conclusion": "The diagonal in the pair-index basis has the lifting entries. The LDUI cross terms join a pair to its swapped pair, and their partial transpose gives the CLDUI cross terms between equal-index pairs.",
+      "definitions": "The common diagonal convention makes the diagonal of the second matrix equal to the input diagonal. Away from the diagonal, the second matrix has the input entry minus the lifting entry.",
+      "dependencies": "Section 2.1 defines removal of the diagonal, and Section 2.4 defines the common diagonal convention. Proposition 2.12 gives the two operators in equations five and six.",
+      "hypotheses": "The original matrix is real symmetric, and the chosen lifting matrix is real symmetric, entrywise nonnegative, and shares the input diagonal. Both matrices in the pair are consequently real symmetric.",
+      "nonvacuity": "A suitable nonnegative input diagonal allows the matrix-pair requirements to be met before any witness test. The support and trace conditions still impose the substantive requirement.",
+      "quantifiers": "For each eligible input matrix, a single real symmetric matrix of the same size supplies both lifted operators. Symmetry and nonnegativity range over every ordered pair of local indices.",
+      "scope_and_credit": "The lift follows the matrix-pair construction explicitly cited in the question by Gulati, Nechita, and Park. Other sufficient bounds in Theorems 4.1 and 5.6 are confined to their stated settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two leaves already produce two required edge marginals. A one-dimensional local space and singular positive extensions remain meaningful, and the root itself is excluded from the edge condition.",
+      "clause": "star-support-and-partial-trace",
+      "conclusion": "Summing the extension entry over the same assignment on the complement in both its indices gives the actual partial trace. Its value must equal the common marginal for every leaf.",
+      "definitions": "Permutation invariance in the first matrix index puts each column in the leaf-symmetric subspace. The extension is Hermitian by positivity, which gives the corresponding right support and therefore support on both sides.",
+      "dependencies": "Definition 8.1 gives the symmetric subspace and the equal root-leaf marginals. The conjugate symmetry of a positive semidefinite matrix connects column invariance to bilateral support.",
+      "hypotheses": "The candidate marginal and the extension are positive semidefinite. The root is site zero, the remaining sites are leaves, and each edge uses the root followed by the selected leaf.",
+      "nonvacuity": "The projector onto a tensor product of a basis vector at the root and repeated copies of a leaf basis vector supplies a positive symmetric extension with a nonzero common marginal.",
+      "quantifiers": "The extension covers a root and the full collection of leaves. Every permutation fixing the root and every ordinary root-leaf edge is tested on the same extension matrix.",
+      "scope_and_credit": "The bosonic support covers the leaves of the star as in Definition 8.1 by Gulati, Nechita, and Park. Bosonic support of the root-leaf marginal is unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity of the original extension covers the empty subset. The full transpose of a positive semidefinite matrix is positive semidefinite, and the actual cut tests cover all proper bipartitions.",
+      "clause": "all-partial-transposes-and-dual",
+      "conclusion": "The dual-cone condition is nonnegative trace against all admissible marginals. Quantifying over an extension as well as the marginal is equivalent to testing each marginal for which an extension exists.",
+      "definitions": "Partial transposition swaps row and column coordinates on the chosen sites. The trace pairing sums the product of each witness entry with the transposed-index marginal entry. The real part is exact for the Hermitian pair.",
+      "dependencies": "Section 2.2 supplies the trace dual. Definition 8.1 imposes PPT across all bipartitions, and Theorem 8.3 explicitly uses the dual of that star cone.",
+      "hypotheses": "The marginal and extension are positive semidefinite, the extension has leaf support, and all the partial traces equal the candidate marginal. Symmetry of the real matrix pair makes each tested witness Hermitian.",
+      "nonvacuity": "Nonzero product basis projectors are fully PPT, so the trace test includes nonzero marginals. The zero matrix is also included, consistent with conic scaling.",
+      "quantifiers": "The target tests every nonempty proper subset of the sites and pairs the witness with every positive marginal admitting a fully PPT star extension.",
+      "scope_and_credit": "The audit follows the source star cone without trace normalization. The target keeps the test against all of its eligible marginals, including marginals with no assumption of two-site bosonic support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leaves form a nonempty proper subset since the root is retained. The argument also covers compositions whose site subset is empty or is the entire set of sites.",
+      "clause": "ldui-cldui-equivalence",
+      "conclusion": "The transformed extension still has symmetric leaf support, and composition of the site transposes uses symmetric difference. Its marginal is the second-factor transpose of the original marginal. Self-adjointness of partial transposition for the trace pairing gives the dual invariance.",
+      "definitions": "The involution transposes the second tensor factor of an edge operator. On a full extension the corresponding operation transposes every leaf together, which transposes the leaf side of the real symmetric-support projector.",
+      "dependencies": "Equations five and six under Proposition 2.12 relate the two forms by partial transpose. Definition 8.1 and the real symmetric leaf projector justify the same involution on the relevant star and dual cones.",
+      "hypotheses": "The symmetric leaf projector is real, and the extension is positive after every partial transpose. Its original positivity and the positivity of its full transpose cover the empty and full subsets.",
+      "nonvacuity": "The transformation acts on genuine operators and is its own inverse. For example a real product basis projector is fixed, so the transformation preserves nonzero admissible inputs.",
+      "quantifiers": "The argument applies to every star extension and every lift from the same matrix pair, in all the dimensions and levels under review.",
+      "scope_and_credit": "The parenthesized LDUI and CLDUI notation in Question 8.7 gives equivalent membership tests on the same lift. The frozen rendering explicitly includes both tests with a single choice of the lifting matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first open level is two, and the lower dimension one is included. The quantifiers allow singular inputs and entries of either sign in the original real symmetric matrix.",
+      "clause": "existence-of-lifting-witness",
+      "conclusion": "The first conjunct asserts the affirmative direction asked by the source, from Parrilo membership to the existence of a star-dual witness. The second conjunct tests the stronger prescribed choice.",
+      "definitions": "The lifting predicate combines real symmetry, entrywise nonnegativity, equality of diagonals, and dual membership of the two partially transposed forms from the same pair.",
+      "dependencies": "Page 39 explicitly refers to Question 8.7 as the lifting conjecture for the DPS hierarchy. Definition 8.1, Theorem 8.3, Proposition 8.4, and the surrounding text fix the star meaning of the printed abbreviation.",
+      "hypotheses": "The input lies in the whole specified real symmetric Parrilo cone. The candidate lifting matrix has the same size and satisfies the restrictions from the common diagonal convention and the source nonnegative cone.",
+      "nonvacuity": "The eligible matrices include the identity in any permitted dimension. The dual test ranges over nonzero PPT star marginals, so the assertion retains its existence content.",
+      "quantifiers": "For every permitted dimension and level and every matrix at that Parrilo level, an existential choice of the lifting matrix may depend on the input matrix.",
+      "scope_and_credit": "This is the affirmative existence assertion of Question 8.7 by Gulati, Nechita, and Park. Proposition 8.4 gives the necessary direction, and Theorem 8.11 concerns the complete-graph dual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive dimension guarantees a nonempty finite set of entries and therefore an attained maximum. In dimension one the off-diagonal condition has no instances, and the shared diagonal condition continues to apply.",
+      "clause": "maximum-entry-choice",
+      "conclusion": "The second conjunct requires the full witness predicate for a lift whose off-diagonal entries all equal the input maximum. Such a lift also witnesses the unrestricted first conjunct.",
+      "definitions": "Removing the diagonal of the all-ones matrix leaves one at each off-diagonal position and zero on the diagonal. Thus the source matrix equality is equivalent to the displayed pointwise requirement.",
+      "dependencies": "Question 8.7 prints the off-diagonal parts of both the lifting matrix and the all-ones matrix. Section 2.1 defines that convention, and Theorem 4.1 supplies the cited analogy.",
+      "hypotheses": "The same Parrilo membership, dimension, level, and lifting conditions apply. The maximum is taken over all entries of the input matrix, including the diagonal.",
+      "nonvacuity": "For dimensions at least two there are actual off-diagonal positions, and the maximum is pinned by the input. A diagonal identity input has maximum one, so the prescription can constrain an off-diagonal entry even when the input entry there is zero.",
+      "quantifiers": "Every eligible input is tested again. The real maximum is an upper bound on every matrix entry and is attained by some ordered pair. The new existential matrix must have that value at every distinct-index position.",
+      "scope_and_credit": "The maximum prescription is the further sentence of the same numbered question by the original authors. Its universal witness claim is included alongside the original existence question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76fa3de6421b08749e5d5e17dabfb4318af08dadabb58a8e0fab9063ebb68ba0",
+  "repository": "lean4human/L4H-20261211-032845-DEA2-LiftingCopositiveMatricesToBosonicExtensionWitnesses",
+  "reviewer_operation": "site-review-mY2HYND-VY8AJfAp3JxrzN-Oih950rFRHNEHVsbYM5A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered question on page 42 includes the existence of the lifting matrix and the further question prescribing its off-diagonal entries. Both are captured with the same input quantifiers. Section 8.1, its cross-reference on page 39, and Proposition 8.4 identify the intended star cone in the printed question. The shared diagonal follows from the common diagonal convention, and the two operator tests are equivalent by second-factor partial transposition in the fully PPT star cone. The target uses the finite maximum of all original entries and applies the stronger prescription to every off-diagonal entry.",
+  "source_digest": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7",
+  "target_id": "proposition"
+}
