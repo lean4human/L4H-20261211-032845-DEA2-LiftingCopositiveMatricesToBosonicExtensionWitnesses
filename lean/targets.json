@@ -33,11 +33,11 @@
         "locator": "Section Eight, subsection on the DPS hierarchy, Question 8.7 on page 42 of the fourth arXiv version, including the follow-up sentence in the numbered question.",
         "path": "README.md",
         "prior_credit": "Gulati, Nechita, and Park posed these two questions. The polynomial hierarchy is due to Pablo A. Parrilo, and the star extension hierarchy builds on Andrew C. Doherty, Pablo A. Parrilo, and Federico M. Spedalieri. The source treats level one in Theorem 5.6.",
-        "revision": "fe240b936064f7a5597f4a0f613864049e1e0ccc",
-        "sha256": "a5df639b41eb59c8607e560d2f79a5af187186677edaaee68a9818b9e51b22f7"
+        "revision": "9a2d27b0e5ec35c019c384fff8c592359905e88d",
+        "sha256": "89d24aff1ca443ad461ede49290542e50a43fe6fd8b7257ac92ba1069f6d853e"
       },
       "state": "preparing",
-      "target_digest": "b7dfaad4d551b2467be00af1d1843e9ff042c476fc40bcb21b3ca0ee3f4b8674"
+      "target_digest": "d641ffa80a6f774681e8553858c22647e2dfa177d6e60c1486a986812cbfbef6"
     }
   }
 }
