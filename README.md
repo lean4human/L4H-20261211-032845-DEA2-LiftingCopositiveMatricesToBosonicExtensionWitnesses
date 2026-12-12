@@ -36,6 +36,26 @@ $$
 
 In the question, the printed abbreviation $\mathrm{PPTExt}$ is read as the star cone $\mathrm{PPTBExt}$ defined in Definition 8.1. A bipartite positive semidefinite operator $\rho$ belongs to $\mathrm{PPTBExt}_n^{(r)}$ if there is a positive semidefinite operator $E$ supported on $\mathbb C^n\otimes\operatorname{Sym}^{r}(\mathbb C^n)$ within the full tensor product on sites $0,\ldots,r$. For each $a=1,\ldots,r$, the marginal obtained by tracing out all but sites $0,a$, in that order, must be $\rho$. The partial transpose of $E$ on every nonempty proper subset of the sites, in the computational basis, must be positive semidefinite. This is a cone with no trace normalization. Its dual consists of Hermitian $W$ such that $\operatorname{Tr}(W\rho)\ge 0$ for every $\rho$ in the cone. Transposing the second factor interchanges the two displayed operators. Transposing all leaves of an extension shows that the star cone is invariant under transposing the second factor of its marginals. The projector onto the symmetric leaf subspace is real, so the support is preserved. Positivity after every partial transpose is preserved because the cuts are composed by symmetric difference, with the empty and full transposes positive as well. Tracing out the other leaves then gives the required marginal. Hence the dual cone is invariant too.
 
+## Source attribution
+
+Authors: Aabhas Gulati, Ion Nechita, Sang-Jun Park
+
+Location: Section Eight, subsection on the DPS hierarchy, Question 8.7 on page 42 of the fourth arXiv version, including the follow-up sentence in the numbered question.
+
+Gulati, Nechita, and Park posed these two questions. The polynomial hierarchy is due to Pablo A. Parrilo, and the star extension hierarchy builds on Andrew C. Doherty, Pablo A. Parrilo, and Federico M. Spedalieri. The source treats level one in Theorem 5.6.
+
+Previous manuscript commit: `fe240b936064f7a5597f4a0f613864049e1e0ccc`
+
+## 中文题面
+
+对每个局部维数 $n\ge 1$、每个层数 $r\ge 2$ 和每个 $M\in K_n^{(r-1)}$，是否存在实对称、逐项非负的矩阵 $N$，满足 $\operatorname{diag}(N)=\operatorname{diag}(M)$，使得
+$$
+X_{N,M-\mathring N}^{\mathrm{LDUI}},
+\quad X_{N,M-\mathring N}^{\mathrm{CLDUI}}
+\ \in\ \bigl(\mathrm{PPTBExt}_n^{(r)}\bigr)^\circ?
+$$
+进一步，在同一量词范围内，是否可以选取满足 $\mathring N=\max(M)\mathring J$ 的 $N$？这里 $\max(M)$ 是 $M$ 所有元素的最大值。Lean 目标同时表述存在性问题和指定选法问题的肯定命题。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

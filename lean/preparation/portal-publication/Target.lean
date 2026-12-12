@@ -20,7 +20,7 @@ def wishpool_target_prop : Prop := by
         let polynomial :=
           (∑ i : LocalIndex, x i ^ 2) ^ (r - 1) *
             (∑ i : LocalIndex, ∑ j : LocalIndex,
-              MvPolynomial.C (M i j) * x i ^ 2 * x j ^ 2)
+              (MvPolynomial.C (M i j) : MvPolynomial LocalIndex ℝ) * x i ^ 2 * x j ^ 2)
         ∃ count : ℕ, ∃ q : Fin count → MvPolynomial LocalIndex ℝ,
           polynomial = ∑ t : Fin count, q t ^ 2
       let fill : (a : Site) → PairIndex →
