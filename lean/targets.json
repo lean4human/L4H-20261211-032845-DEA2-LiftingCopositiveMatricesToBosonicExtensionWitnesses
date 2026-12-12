@@ -24,6 +24,30 @@
           "value": "本题询问 Parrilo 平方和证书能否提升为相应层数的 PPT 玻色扩张见证，并进一步询问提升矩阵的所有非对角元能否取同一个由原矩阵指定的数。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum positive dimension and the first open level are retained. The maximum remains attained in dimension one, and all nontrivial cuts, zero operators, and singular extensions are allowed.",
+        "correspondence": {
+          "conclusion": "Both lift types from one matrix pair are tested against all fully PPT bosonic star marginals. The second conjunct additionally requires the same witness condition with every off-diagonal entry set to the largest input entry.",
+          "correspondence": "Each column of the extension is fixed by every root-fixing permutation, and positive semidefiniteness gives Hermiticity for two-sided symmetric support. Complement assignments realize the ordered partial traces. The explicit variable type on the constant coefficient specifies the real polynomial ring over the same finite local index.",
+          "definitions": "Sections 2.1, 2.2, and 2.4 define real symmetric matrices, off-diagonal parts, duality, and the two operators. Pages 38 and 39 define the Parrilo level and the fully PPT bosonic star extension.",
+          "hypotheses": "The dimensions are positive natural numbers, the level is at least two, and the input real symmetric matrix has the relevant finite real polynomial sum of squares certificate. The lifting matrix is real symmetric, entrywise nonnegative, and shares the input diagonal.",
+          "reviewer": "site-review-yWvocCugodXHQfW43ZjoZhqishRTuXWsFEfqu6OLGlY",
+          "scope": "The original is an open question in the fourth version, with the stronger choice in the same number. Definition 8.1 resolves the printed abbreviation in its Section 8.1 context. The complete-graph lifting and the separate Dicke comparison concern other scopes.",
+          "source_statement": "Gulati, Nechita, and Park pose Question 8.7 in Section 8.1, page 42 of arXiv version four. They ask for a lift from each permitted Parrilo level and ask whether the specified maximum-entry prescription works."
+        },
+        "dependencies": "The target uses Mathlib for finite matrices and multivariate polynomials. The source definitions determine the star cone and its dual. Target elaboration is pending in the pinned environment.",
+        "domains": "The input matrix and polynomial coefficients are real and the extension and witness matrices are complex. Local indices use a finite type of the given positive dimension. The root and all leaves form the site type.",
+        "evidence": {
+          "audit_sha256": "ab810bfce25984475fdee45cb56600b4b0fc3d0e62b3f7f9d950d2c8cd14265c",
+          "owner_pull_request": 2,
+          "proposal_sha256": "fa9e71e49a086efcc0b2eb8bd6f91158aedc63ce4a9d2790dbf097d7c536b7a4"
+        },
+        "nonvacuity": "Zero and the identity satisfy the real polynomial sum of squares condition in every allowed dimension and level. Tensor powers of a computational-basis projector give nonzero fully PPT extensions with identical root-leaf marginals.",
+        "preparer": "site-publication-9a2d27b0e5ec35c019c384fff8c592359905e88d",
+        "reviewer": "site-review-yWvocCugodXHQfW43ZjoZhqishRTuXWsFEfqu6OLGlY",
+        "source_sha256": "89d24aff1ca443ad461ede49290542e50a43fe6fd8b7257ac92ba1069f6d853e",
+        "target_digest": "d641ffa80a6f774681e8553858c22647e2dfa177d6e60c1486a986812cbfbef6"
+      },
       "source": {
         "authors": [
           "Aabhas Gulati",
@@ -36,7 +60,7 @@
         "revision": "9a2d27b0e5ec35c019c384fff8c592359905e88d",
         "sha256": "89d24aff1ca443ad461ede49290542e50a43fe6fd8b7257ac92ba1069f6d853e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d641ffa80a6f774681e8553858c22647e2dfa177d6e60c1486a986812cbfbef6"
     }
   }
